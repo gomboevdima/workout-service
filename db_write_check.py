@@ -1,9 +1,9 @@
-import psycopg
 from psycopg.rows import dict_row
 from psycopg.errors import UniqueViolation, CheckViolation, ForeignKeyViolation
+from database import get_connection
 
 def create_workout_in_db(workout: dict):
-    with psycopg.connect(dbname="workout_service_schema_check", host="/tmp") as connection:
+    with get_connection() as connection:
         with connection.cursor(row_factory=dict_row) as cursor:
             cursor.execute("""
         INSERT INTO workouts (id, user_id, exercise, weight, reps)

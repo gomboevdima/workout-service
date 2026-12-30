@@ -1,8 +1,8 @@
-import psycopg
 from psycopg.rows import dict_row
+from database import get_connection
 
 def get_user_workouts_from_db(user_id: int):
-    with psycopg.connect(dbname="workout_service", host="/tmp") as connection:
+    with get_connection() as connection:
         with connection.cursor(row_factory=dict_row) as cursor:
             cursor.execute("""
         SELECT id, user_id, exercise, weight, reps
@@ -15,7 +15,7 @@ def get_user_workouts_from_db(user_id: int):
             return cursor.fetchall()
 
 def get_workout_from_db(workout_id: int):
-    with psycopg.connect(dbname="workout_service", host="/tmp") as connection:
+    with get_connection() as connection:
         with connection.cursor(row_factory=dict_row) as cursor:
             cursor.execute("""
         SELECT id, user_id, exercise, weight, reps
@@ -27,6 +27,6 @@ def get_workout_from_db(workout_id: int):
 
 
 if __name__ == "__main__":
-    print(get_user_workouts_from_db(2))
-    print(get_workout_from_db(3))
+    print(get_user_workouts_from_db(1))
+    print(get_workout_from_db(100))
     print(get_workout_from_db(999))
